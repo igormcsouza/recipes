@@ -14,6 +14,7 @@ jobs:
   deploy:
     needs: ci # lint, types, tests with 100% coverage, audit: all must pass before anything ships
     runs-on: ubuntu-latest
+    environment: production # required reviewer + main-only; OIDC sub becomes repo:...:environment:production
     timeout-minutes: 15
     permissions:
       id-token: write # GitHub OIDC -> AWS, no stored keys
@@ -29,7 +30,7 @@ jobs:
           NEXT_PUBLIC_GOATCOUNTER: ${{ vars.GOATCOUNTER }}
       - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
       - name: Upload and invalidate
         run: |
