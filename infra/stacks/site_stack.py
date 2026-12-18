@@ -136,7 +136,7 @@ class SiteStack(cdk.Stack):
                 conditions={
                     "StringEquals": {
                         f"{GITHUB_OIDC_HOST}:aud": "sts.amazonaws.com",
-                        f"{GITHUB_OIDC_HOST}:sub": f"repo:{github_repo}:ref:refs/heads/main",
+                        f"{GITHUB_OIDC_HOST}:sub": f"repo:{github_repo}:environment:production",
                     }
                 },
             ),

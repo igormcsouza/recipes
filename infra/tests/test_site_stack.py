@@ -80,7 +80,9 @@ def test_deploy_role_trusts_only_main_of_that_repo():
                             "Condition": {
                                 "StringEquals": {
                                     "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-                                    "token.actions.githubusercontent.com:sub": "repo:octo/recipes:ref:refs/heads/main",
+                                    "token.actions.githubusercontent.com:sub": (
+                                        "repo:octo/recipes:environment:production"
+                                    ),
                                 }
                             },
                         }

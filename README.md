@@ -45,7 +45,7 @@ Create `content/recipes/<id>/` with `recipe.json` (time, servings, difficulty), 
 ## Deploy (first time)
 
 1. `cd infra && uv sync && uv run cdk deploy` (region us-east-1, uses the existing GitHub OIDC provider and the Route 53 zone).
-2. In the GitHub repo set the variable `AWS_DEPLOY_ROLE_ARN` to the stack output `DeployRoleArn`, and optionally `GOATCOUNTER`.
+2. In the GitHub repo set the variable `GOATCOUNTER` (optional). In the `production` environment (required reviewer, `main` only) set the secret `AWS_DEPLOY_ROLE_ARN` to the stack output `DeployRoleArn`.
 3. Push to `main`.
 
 ## Contributing
