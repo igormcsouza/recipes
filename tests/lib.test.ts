@@ -60,7 +60,7 @@ describe("switchPath", () => {
 
 describe("real content", () => {
   it("loads the recipe in every language with matching shapes", () => {
-    const [r] = recipes();
+    const r = recipes().find((x) => x.id === "fricasse-missionario")!;
     expect(r.lang.pt.title).toBe("Fricassê Missionário");
     expect(r.lang.en.title).toBe("Missionary Fricassee");
     expect(r.lang.fr.title).toBe("Fricassée Missionnaire");
@@ -69,7 +69,7 @@ describe("real content", () => {
     expect(assetPath(r, "x.webp")).toBe("/recipes/fricasse-missionario/x.webp");
   });
   it("builds RSS with escaped content", () => {
-    const [r] = recipes();
+    const r = recipes().find((x) => x.id === "fricasse-missionario")!;
     const xml = buildRss("en", [{ ...r, lang: { ...r.lang, en: { ...r.lang.en, title: "A & <B>" } } }]);
     expect(xml).toContain("<title>A &amp; &lt;B&gt;</title>");
     expect(xml).toContain("<language>en</language>");
